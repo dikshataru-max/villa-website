@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Successful</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      text-align: center;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: #000;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar a {
+      color: gold;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      color: #fff;
+    }
+
+    .navbar .menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Success Box */
+    .success-box {
+      max-width: 500px;
+      margin: 80px auto;
+      background: #222;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+    }
+
+    .success-box h1 {
+      color: gold;
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    .success-box p {
+      color: #ccc;
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    .success-box .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: gold;
+      color: #000;
+      font-weight: bold;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .success-box .btn:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+      }
+      .menu {
+        flex-direction: column;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">
+      <a href="#">🏡 Villas</a>
+    </div>
+    <div class="menu">
+      <a href="index1.html">Home</a>
+      <a href="contact.html">Contact</a>
+      <a href="lonavla.html">Lonavla Villas</a>
+      <a href="mahableshwar.html">Mahableshwar Villas</a>
+      <a href="login.html">Login</a>
+      <a href="follow.html">Follow Us</a>
+    </div>
+  </div>
+
+  <!-- Success Message -->
+  <div class="success-box">
+    <i class="fa fa-check-circle" style="font-size:50px; color:gold;"></i>
+    <h1>Booking Successful!</h1>
+    <p>Thank you for registering. We’ve received your booking details.<br>
+       Our team will contact you shortly for confirmation.</p>
+    <a href="index1.html" class="btn"><i class="fa fa-home"></i> Back to Home</a>
+  </div>
+
+</body>
+</html>
+
+

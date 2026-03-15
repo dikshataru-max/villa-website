@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration - Luxury Villas</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('img1.jpg') no-repeat center center/cover;
+      background-size: cover;
+      color: #fff;
+    }
+
+    /* Dark overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      z-index: -1;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: rgba(0,0,0,0.85);
+      border-bottom: 2px solid #FFD700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #FFD700;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: #FFD700;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav ul li a:hover {
+      color: #fff;
+    }
+
+    nav .menu-toggle {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        background: #111;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        display: none;
+        padding: 10px;
+      }
+      nav ul.show { display: flex; }
+      nav .menu-toggle { display: block; font-size: 1.5rem; cursor: pointer; color: #FFD700; }
+    }
+
+    /* ===== BACK BUTTON ===== */
+    .back-btn-below {
+      display: inline-block;
+      margin: 15px 20px 30px 20px;
+      padding: 10px 15px;
+      border: 2px solid #FFD700;
+      color: #FFD700;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .back-btn-below:hover {
+      background: #FFD700;
+      color: #000;
+    }
+
+    /* ===== FORM BOX ===== */
+    .registration-container {
+      max-width: 600px;
+      margin: 50px auto;
+      background: rgba(255, 215, 0, 0.15);
+      backdrop-filter: blur(5px);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+      color: #fff;
+      position: relative;
+    }
+
+    .registration-container h2 {
+      text-align: center;
+      color: #FFD700;
+      margin-bottom: 20px;
+    }
+
+    .registration-container input,
+    .registration-container select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      background: rgba(0,0,0,0.6);
+      color: #FFD700;
+    }
+
+    .registration-container input:focus,
+    .registration-container select:focus {
+      border: 1px solid #FFD700;
+    }
+
+    /* Password wrapper with eye */
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper i {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #FFD700;
+    }
+
+    .registration-container button {
+      background: #FFD700;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .registration-container button:hover {
+      background: #fff;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <div class="logo">Luxury Villas</div>
+    <i class="fa fa-bars menu-toggle"></i>
+    <ul>
+      <li><a href="index1.html">Home</a></li>
+      <li><a href="registration.html">Registration</a></li>
+      <li><a href="lonavla.html">Lonavla Villa</a></li>
+      <li><a href="mahabaleshwar.html">Mahabaleshwar Villa</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== BACK BUTTON ===== -->
+  <a href="index.html" class="back-btn-below"><i class="fa fa-arrow-left"></i> Back</a>
+
+  <!-- ===== REGISTRATION FORM ===== -->
+  <div class="registration-container">
+    <h2>Register Your Account</h2>
+    <form>
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email" required>
+      <input type="text" placeholder="Phone Number" required>
+
+      <!-- Password field with eye -->
+      <div class="password-wrapper">
+        <input type="password" id="password" placeholder="Password" required>
+        <i class="fa fa-eye" id="togglePassword"></i>
+      </div>
+
+      <!-- Confirm Password field with eye -->
+      <div class="password-wrapper">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        <i class="fa fa-eye" id="toggleConfirmPassword"></i>
+      </div>
+
+      <select required>
+        <option value="">Select Villa Preference</option>
+        <option value="lonavla">Lonavla Villa</option>
+        <option value="mahabaleshwar">Mahabaleshwar Villa</option>
+      </select>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.querySelector('nav ul');
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('show');
+    });
+
+    // Password toggle function
+    const togglePassword = document.getElementById('togglePassword');
+    const password = document.getElementById('password');
+    togglePassword.addEventListener('click', () => {
+      const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+      password.setAttribute('type', type);
+      togglePassword.classList.toggle('fa-eye-slash');
+    });
+
+    const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+    const confirmPassword = document.getElementById('confirmPassword');
+    toggleConfirmPassword.addEventListener('click', () => {
+      const type = confirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+      confirmPassword.setAttribute('type', type);
+      toggleConfirmPassword.classList.toggle('fa-eye-slash');
+    });
+  </script>
+</body>
+</html>

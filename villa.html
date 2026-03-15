@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Villa Details</title>
+  <style>
+    body {background:#000; color:#fff; font-family: Arial, sans-serif; margin:0;}
+    
+    /* Navbar */
+    nav {
+      background:#111; padding:15px;
+      position: sticky; top:0; z-index:1000;
+      display: flex; justify-content: space-between; align-items:center;
+    }
+    nav .logo {color:gold; font-weight:bold; font-size:18px;}
+    nav ul {list-style:none; margin:0; padding:0; display:flex;}
+    nav ul li {margin:0 10px;}
+    nav ul li a {color:gold; text-decoration:none; font-weight:bold;}
+    nav ul li a:hover {color:white;}
+    .menu-toggle {display:none; font-size:22px; cursor:pointer; color:gold;}
+    @media(max-width:768px){
+      nav ul {display:none; flex-direction:column; background:#111; width:100%; text-align:center;}
+      nav ul.show {display:flex;}
+      .menu-toggle {display:block;}
+    }
+
+    /* Slideshow */
+    .slideshow-container {
+      max-width: 900px;
+      margin: 20px auto;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 12px gold;
+    }
+    .mySlides {display: none;}
+    .mySlides img {width: 100%;}
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 16px;
+      margin-top: -22px;
+      color: gold;
+      font-weight: bold;
+      font-size: 24px;
+      transition: 0.3s;
+      user-select: none;
+    }
+    .next {right: 0;}
+    .prev:hover, .next:hover {color:white;}
+
+    /* Villa Info */
+    .villa-info {
+      max-width: 900px;
+      margin: 20px auto;
+      text-align:center;
+    }
+    .villa-info h1 {color:gold;}
+    .villa-info p {color:#ccc; font-size:18px;}
+
+    /* Booking */
+    .booking {
+      max-width: 500px;
+      margin: 30px auto;
+      padding: 20px;
+      background: rgba(0,0,0,0.85);
+      border-radius: 10px;
+      box-shadow: 0 0 8px gold;
+    }
+    .booking h2 {text-align:center; margin-bottom:15px; color:gold;}
+    .form-group {margin-bottom: 20px;}
+    label {display:block; margin-bottom:5px; color:gold;}
+    input {
+      width: 100%; padding: 10px; border: none; border-radius: 6px;
+    }
+
+    /* Guest Counter */
+    .guest-counter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #111;
+      border-radius: 6px;
+      padding: 5px 10px;
+      box-shadow: 0 0 6px gold;
+    }
+    .guest-counter button {
+      background: gold;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .guest-counter input {
+      width: 60px;
+      text-align: center;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    /* Book button */
+    .booking button.book {
+      width: 100%; padding: 12px; background: gold; color: black; border: none;
+      font-size: 16px; font-weight:bold; border-radius: 6px; cursor: pointer;
+    }
+    .booking button.book:hover {background: white;}
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Luxury Villas</div>
+    <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+    <ul id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="lonavla.html">Lonavla Villas</a></li>
+      <li><a href="#">Mahabaleshwar Villas</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Slideshow -->
+  <div class="slideshow-container">
+    <div class="mySlides"><img src="https://picsum.photos/id/1018/900/500"></div>
+    <div class="mySlides"><img src="https://picsum.photos/id/1015/900/500"></div>
+    <div class="mySlides"><img src="https://picsum.photos/id/1016/900/500"></div>
+    <div class="mySlides"><img src="https://picsum.photos/id/1025/900/500"></div>
+    <div class="mySlides"><img src="https://picsum.photos/id/1031/900/500"></div>
+    <a class="prev" onclick="plusSlides(-1)">❮</a>
+    <a class="next" onclick="plusSlides(1)">❯</a>
+  </div>
+
+  <!-- Villa Info -->
+  <div class="villa-info">
+    <h1>Luxury Villa 1</h1>
+    <p>3 BHK Villa with private pool and garden</p>
+  </div>
+
+  <!-- Booking Section -->
+  <div class="booking">
+    <h2>Book Your Stay</h2>
+    <div class="form-group">
+      <label for="checkin">Check-In</label>
+      <input type="date" id="checkin">
+    </div>
+    <div class="form-group">
+      <label for="checkout">Check-Out</label>
+      <input type="date" id="checkout">
+    </div>
+    <div class="form-group">
+      <label>Guests</label>
+      <div class="guest-counter">
+        <button onclick="updateGuests(-1)">-</button>
+        <input type="text" id="guestCount" value="1" readonly>
+        <button onclick="updateGuests(1)">+</button>
+      </div>
+    </div>
+    <button class="book">Book Now</button>
+  </div>
+
+  <script>
+    function toggleMenu(){
+      document.getElementById("menu").classList.toggle("show");
+    }
+
+    // Slideshow
+    let slideIndex = 1;
+    showSlides(slideIndex);
+    function plusSlides(n) { showSlides(slideIndex += n); }
+    function showSlides(n) {
+      let i;
+      let slides = document.getElementsByClassName("mySlides");
+      if (n > slides.length) {slideIndex = 1}
+      if (n < 1) {slideIndex = slides.length}
+      for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slides[slideIndex-1].style.display = "block";
+    }
+
+    // Guest Counter
+    function updateGuests(n) {
+      let guestInput = document.getElementById("guestCount");
+      let current = parseInt(guestInput.value);
+      let newValue = current + n;
+      if (newValue < 1) newValue = 1;
+      guestInput.value = newValue;
+    }
+  </script>
+
+</body>
+</html>

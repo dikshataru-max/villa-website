@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Now - Luxury Villas</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Arial',sans-serif;}
+    body {
+      background: url('img1.jpg') center/cover no-repeat fixed; 
+      min-height: 100vh;
+      color:#333;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg,#000,#222);
+      padding: 15px 20px;
+      color: #ffd700;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+    .navbar .logo { font-size: 26px; font-weight: bold; cursor: pointer; }
+    .navbar ul { display: flex; gap: 25px; list-style: none; flex-wrap: wrap; }
+    .navbar ul li { cursor: pointer; font-weight: bold; }
+    .navbar ul li a { text-decoration:none; color:#ffd700; }
+    .navbar ul li:hover { color:#ff416c; }
+
+    /* Booking Section */
+    .container {
+      max-width: 700px;
+      margin: 60px auto;
+      background: rgba(255,255,255,0.95);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    h2 {
+      text-align: center;
+      color:#222;
+      margin-bottom:20px;
+    }
+
+    /* Villa Choice Buttons */
+    .villa-choice {
+      display:flex;
+      justify-content:space-around;
+      margin-bottom:30px;
+    }
+    .villa-choice button {
+      padding:15px 25px;
+      border:none;
+      border-radius:10px;
+      background:#ffd700;
+      color:#000;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .villa-choice button:hover {
+      background:#b8860b;
+      color:#fff;
+    }
+
+    /* Booking Form */
+    form {
+      display:none;
+      flex-direction:column;
+      gap:15px;
+    }
+    label { font-weight:bold; text-align:left; }
+    input, select, textarea {
+      padding:12px;
+      border-radius:8px;
+      border:1px solid #ccc;
+      font-size:16px;
+    }
+    button.submit-btn {
+      padding:14px;
+      border:none;
+      border-radius:8px;
+      background:#ffd700;
+      color:#000;
+      font-weight:bold;
+      font-size:18px;
+      cursor:pointer;
+    }
+    button.submit-btn:hover {
+      background:#b8860b;
+      color:#fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">Luxury Villas</div>
+    <ul>
+      <li><a href="index1.html">Home</a></li>
+      <li><a href="lonavla.html">Lonavla Villas</a></li>
+      <li><a href="mahableshwar.html">Mahabaleshwar Villas</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="registration.html">Registration</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </div>
+
+  <!-- Booking Section -->
+  <div class="container">
+    <h2>Choose Your Villa</h2>
+
+    <!-- Step 1: Villa Selection -->
+    <div class="villa-choice">
+  <button onclick="window.location.href='lonavla.html'">Lonavla Villa</button>
+  <button onclick="window.location.href='mahableshwar.html'">Mahabaleshwar Villa</button>
+</div>
+
+
+    <!-- Step 2: Booking Form -->
+    <form id="bookingForm">
+      <h2 id="villaTitle"></h2>
+      
+      <label>Full Name</label>
+      <input type="text" required>
+
+      <label>Email</label>
+      <input type="email" required>
+
+      <label>Phone Number</label>
+      <input type="tel" required>
+
+      <label>Check-in Date</label>
+      <input type="date" required>
+
+      <label>Check-out Date</label>
+      <input type="date" required>
+
+      <label>Guests</label>
+      <input type="number" min="1" value="1" required>
+
+      <label>Special Requests</label>
+      <textarea rows="3"></textarea>
+
+      <button type="submit" class="submit-btn">Confirm Booking</button>
+    </form>
+  </div>
+
+  <script>
+    function selectVilla(villaName) {
+      document.querySelector(".villa-choice").style.display = "none"; // hide options
+      document.getElementById("bookingForm").style.display = "flex";  // show form
+      document.getElementById("villaTitle").innerText = villaName + " Booking";
+    }
+  </script>
+
+</body>
+</html>

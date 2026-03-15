@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lonavla Villas</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body {margin:0; font-family:Arial,sans-serif; background:#000; color:#fff;}
+
+/* Navbar - black & white */
+nav {
+  display:flex; 
+  justify-content:space-between; 
+  align-items:center; 
+  padding:15px; 
+  background:#000; 
+  position:sticky; 
+  top:0; 
+  z-index:1000;
+  border-bottom:2px solid #fff;
+}
+nav .logo {color:#fff; font-weight:bold; font-size:20px;}
+nav ul {list-style:none; display:flex; gap:15px;}
+nav ul li a {color:#fff; text-decoration:none; font-weight:bold;}
+nav ul li a:hover {color:#fff;}
+.menu-toggle {display:none; font-size:24px; cursor:pointer; color:#fff;}
+@media(max-width:768px){nav ul {display:none; flex-direction:column; width:100%;} nav ul.show {display:flex;} .menu-toggle {display:block;}}
+
+/* Back button */
+.back-btn {
+  display:inline-block;
+  margin:15px 20px 0 20px;
+  padding:8px 14px;
+  background:#fff;
+  color:#000;
+  font-weight:bold;
+  border-radius:6px;
+  text-decoration:none;
+  cursor:pointer;
+}
+.back-btn:hover {
+  background:#fff;
+  color:#000;
+}
+
+/* Villas grid */
+h1{text-align:center; color:#fff; margin:20px 0;}
+.villa-container {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; padding:20px;}
+.villa {background:#111; border-radius:10px; overflow:hidden; box-shadow:0 0 8px #fff; cursor:pointer; transition:transform 0.3s;}
+.villa:hover {transform:scale(1.03);}
+.villa img{width:100%; height:200px; object-fit:cover;}
+.villa .content{padding:10px;}
+.villa h2{margin:5px 0; color:#fff; font-size:18px;}
+.villa p{margin:2px 0; color:#ccc; font-size:14px;}
+.villa .price{color:#fff; font-weight:bold;}
+.villa a{display:block; text-align:center; padding:10px; background:#fff; color:#000; font-weight:bold; text-decoration:none; border-radius:0 0 10px 10px;}
+.villa a:hover{background:#fff; color:#000;}
+
+/* Modal */
+.modal {position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); display:none; justify-content:center; align-items:center; z-index:2000;}
+.modal-content {background:#111; padding:20px; border-radius:10px; max-width:900px; width:90%; max-height:90vh; overflow-y:auto; position:relative;}
+
+/* Close button */
+.close-btn {position:absolute; top:10px; right:15px; font-size:28px; color:#fff; cursor:pointer;}
+
+/* Slideshow */
+.slideshow-container {position:relative; max-width:100%; margin:auto; overflow:hidden; border-radius:10px;}
+.mySlides {display:none;}
+.mySlides img{width:100%; height:400px; object-fit:cover;}
+.prev, .next {cursor:pointer; position:absolute; top:50%; padding:16px; margin-top:-22px; color:#fff; font-weight:bold; font-size:24px; user-select:none;}
+.next {right:0;} .prev {left:0;}
+.prev:hover, .next:hover{color:#fff;}
+
+/* Villa Info */
+.villa-info {text-align:center; margin:15px 0;}
+.villa-info h2{color:#fff; margin-bottom:5px;}
+.villa-info p{color:#ccc; margin:3px 0;}
+.villa-info .price{color:#fff; font-weight:bold; font-size:16px;}
+
+/* Booking form */
+.booking {background:#222; padding:20px; border-radius:10px; max-width:500px; margin:20px auto; box-shadow:0 0 8px #fff;}
+.booking h3{text-align:center; color:#fff; margin-bottom:15px;}
+.booking label{display:block; color:#fff; margin:8px 0 3px;}
+.booking input[type=date], .booking input[type=text]{width:100%; padding:10px; border:none; border-radius:6px; margin-bottom:10px; background:#111; color:#fff;}
+.guest-counter {display:flex; justify-content:space-between; align-items:center; background:#111; padding:5px 10px; border-radius:6px; margin-bottom:10px;}
+.guest-counter button{padding:6px 12px; background:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer; color:#000;}
+.guest-counter input{width:60px; text-align:center; background:transparent; border:none; color:white; font-weight:bold;}
+.booking button.book {width:100%; padding:12px; background:#fff; border:none; font-weight:bold; cursor:pointer; border-radius:6px; color:#000;}
+.booking button.book:hover{background:#fff; color:#000;}
+
+/* Responsive */
+@media(max-width:768px){
+  .mySlides img{height:250px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">Luxury Villas</div>
+  <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+  <ul id="menu">
+    <li><a href="index1.html">Home</a></li>
+    <li><a href="lonavla.html">Lonavla Villas</a></li>
+    <li><a href="mahableshwar.html">Mahabaleshwar Villas</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="registration.html">Registration</a></li>
+    <li><a href="login.html">Login</a></li>
+  </ul>
+</nav>
+
+<!-- Back Button -->
+<a class="back-btn" href="book.html">← Back to Book Now</a>
+
+<h1>Lonavla Villas</h1>
+<div class="villa-container" id="villa-container"></div>
+
+<!-- Villa Modal -->
+<div class="modal" id="villaModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    
+    <!-- Slideshow -->
+    <div class="slideshow-container" id="slideshow"></div>
+    <a class="prev" onclick="plusSlides(-1)">❮</a>
+    <a class="next" onclick="plusSlides(1)">❯</a>
+
+    <!-- Info -->
+    <div class="villa-info">
+      <h2 id="villaName"></h2>
+      <p id="villaBHK"></p>
+      <p id="villaPrice" class="price"></p>
+    </div>
+
+    <!-- Booking -->
+    <div class="booking">
+      <h3>Book Your Stay</h3>
+      <label for="checkin">Check-in</label>
+      <input type="date" id="checkin">
+      <label for="checkout">Check-out</label>
+      <input type="date" id="checkout">
+      <label>Guests</label>
+      <div class="guest-counter">
+        <button onclick="updateGuests(-1)">-</button>
+        <input type="text" id="guestCount" value="1" readonly>
+        <button onclick="updateGuests(1)">+</button>
+      </div>
+      <button class="book">Book Now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Navbar toggle
+function toggleMenu(){document.getElementById("menu").classList.toggle("show");}
+
+// Villas data
+const villas = [
+  {name:"Luxury Villa 1", bhk:"3 BHK", price:"₹15,000 / night", images:["villa1.1.jpg","villa1.2.jpg","villa1.3.jpg","villa1.4.jpg"]},
+  {name:"Luxury Villa 2", bhk:"4 BHK", price:"₹20,000 / night", images:["https://picsum.photos/id/1031/900/500","https://picsum.photos/id/1035/900/500","https://picsum.photos/id/1041/900/500","https://picsum.photos/id/1042/900/500"]},
+  {name:"Luxury Villa 3", bhk:"2 BHK", price:"₹12,000 / night", images:["https://picsum.photos/id/1043/900/500","https://picsum.photos/id/1044/900/500","https://picsum.photos/id/1050/900/500","https://picsum.photos/id/1051/900/500"]},
+  {name:"Luxury Villa 4", bhk:"5 BHK", price:"₹25,000 / night", images:["https://picsum.photos/id/1052/900/500","https://picsum.photos/id/1053/900/500","https://picsum.photos/id/1054/900/500","https://picsum.photos/id/1055/900/500"]},
+  {name:"Luxury Villa 5", bhk:"3 BHK", price:"₹15,500 / night", images:["https://picsum.photos/id/1056/900/500","https://picsum.photos/id/1057/900/500","https://picsum.photos/id/1058/900/500","https://picsum.photos/id/1059/900/500"]},
+  {name:"Luxury Villa 6", bhk:"4 BHK", price:"₹18,000 / night", images:["https://picsum.photos/id/1060/900/500","https://picsum.photos/id/1061/900/500","https://picsum.photos/id/1062/900/500","https://picsum.photos/id/1063/900/500"]},
+  {name:"Luxury Villa 7", bhk:"2 BHK", price:"₹12,500 / night", images:["https://picsum.photos/id/1064/900/500","https://picsum.photos/id/1065/900/500","https://picsum.photos/id/1066/900/500","https://picsum.photos/id/1067/900/500"]},
+  {name:"Luxury Villa 8", bhk:"5 BHK", price:"₹28,000 / night", images:["https://picsum.photos/id/1068/900/500","https://picsum.photos/id/1069/900/500","https://picsum.photos/id/1070/900/500","https://picsum.photos/id/1071/900/500"]},
+  {name:"Luxury Villa 9", bhk:"3 BHK", price:"₹16,000 / night", images:["https://picsum.photos/id/1072/900/500","https://picsum.photos/id/1073/900/500","https://picsum.photos/id/1074/900/500","https://picsum.photos/id/1075/900/500"]},
+  {name:"Luxury Villa 10", bhk:"4 BHK", price:"₹19,000 / night", images:["https://picsum.photos/id/1076/900/500","https://picsum.photos/id/1077/900/500","https://picsum.photos/id/1078/900/500","https://picsum.photos/id/1079/900/500"]}
+];
+
+// Render villa cards
+const container = document.getElementById("villa-container");
+villas.forEach((villa,index)=>{
+  const div = document.createElement("div");
+  div.className="villa";
+  div.innerHTML=`<img src="${villa.images[0]}" alt="${villa.name}">
+                 <div class="content"><h2>${villa.name}</h2><p>${villa.bhk}</p><p class="price">${villa.price}</p></div>
+                 <a onclick="viewVilla(${index})">View Villa</a>`;
+  container.appendChild(div);
+});
+
+// Modal & slideshow
+let slideIndex=1;
+let slideInterval;
+function viewVilla(i){
+  const villa=villas[i];
+  const modal=document.getElementById("villaModal");
+  document.getElementById("villaName").innerText=villa.name;
+  document.getElementById("villaBHK").innerText=villa.bhk;
+  document.getElementById("villaPrice").innerText=villa.price;
+  const slideshow=document.getElementById("slideshow");
+  slideshow.innerHTML="";
+  villa.images.forEach(img=>{
+    const div=document.createElement("div");
+    div.className="mySlides";
+    div.innerHTML=`<img src="${img}">`;
+    slideshow.appendChild(div);
+  });
+  modal.style.display="flex";
+  slideIndex=1;
+  showSlides(slideIndex);
+  clearInterval(slideInterval);
+  slideInterval=setInterval(()=>{plusSlides(1)},3000);
+}
+function closeModal(){
+  document.getElementById("villaModal").style.display="none";
+  clearInterval(slideInterval);
+}
+function plusSlides(n){showSlides(slideIndex+=n);}
+function showSlides(n){
+  const slides=document.getElementsByClassName("mySlides");
+  if(n>slides.length){slideIndex=1}
+  if(n<1){slideIndex=slides.length}
+  for(let s of slides){s.style.display="none";}
+  slides[slideIndex-1].style.display="block";
+}
+
+// Guest counter
+function updateGuests(n){
+  const input=document.getElementById("guestCount");
+  let val=parseInt(input.value)+n;
+  if(val<1) val=1;
+  input.value=val;
+}
+</script>
+
+</body>
+</html>

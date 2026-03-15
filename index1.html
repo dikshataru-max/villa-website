@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Villas</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Arial',sans-serif;}
+body{scroll-behavior:smooth;background:#f4f4f4;}
+a{text-decoration:none;color:inherit;}
+
+.navbar{
+  position:sticky;top:0;z-index:1000;
+  display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(90deg,#000,#222);padding:15px 20px;color:#ffd700;flex-wrap:wrap;
+  box-shadow:0 4px 6px rgba(0,0,0,0.2);
+}
+.navbar .logo{font-size:26px;font-weight:bold;cursor:pointer;}
+.navbar ul{display:flex;gap:25px;list-style:none;flex-wrap:wrap;}
+.navbar ul li{cursor:pointer;font-weight:bold;}
+.navbar ul li:hover{color:#ff416c;}
+.navbar .search-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:5px;}
+.input-icon{position:relative;display:flex;align-items:center;}
+.input-icon input{padding:10px 10px 10px 35px;border-radius:25px;border:none;outline:none;font-size:14px;background:rgba(255,255,255,0.1);color:#ffd700;}
+.input-icon select{padding:10px 10px 10px 35px;border-radius:25px;border:none;outline:none;font-size:14px;background:rgba(255,255,255,0.1);color:#ffd700;}
+.input-icon i{position:absolute;left:12px;color:#ffd700;}
+.navbar button{padding:10px 20px;border-radius:25px;border:none;background:linear-gradient(90deg,#ffd700,#b8860b);color:#000;font-weight:bold;cursor:pointer;transition:0.3s;}
+.navbar button:hover{opacity:0.85;}
+
+/* Guest Dropdown */
+.guest-dropdown{position:relative;}
+.guest-dropdown-content{
+  position:absolute;top:45px;left:0;width:100%;
+  background:#000;color:#ffd700;border-radius:15px;
+  padding:15px;display:none;flex-direction:column;
+  box-shadow:0 8px 20px rgba(0,0,0,0.5);z-index:1001;
+}
+.guest-row{display:flex;justify-content:space-between;align-items:center;margin:10px 0;}
+.guest-controls{display:flex;align-items:center;gap:10px;}
+.guest-controls button{width:30px;height:30px;border:none;border-radius:50%;background:#ffd700;color:#000;font-weight:bold;cursor:pointer;}
+.guest-controls input{width:40px;text-align:center;border:none;background:#333;color:#ffd700;border-radius:8px;font-weight:bold;}
+
+/* Hero Image */
+.hero{
+  position:relative;
+  background:url('img1.jpg') center/cover no-repeat fixed;
+  height:100vh; display:flex;justify-content:center;align-items:center;
+}
+.hero button{
+  padding:20px 40px;border:none;border-radius:25px;
+  font-size:22px;font-weight:bold;
+  background:linear-gradient(90deg,#ffd700,#b8860b);
+  cursor:pointer; transition:0.3s;
+}
+.hero button:hover{opacity:0.85;}
+
+/* Sections */
+.section{padding:60px 20px;text-align:center;opacity:0;transform:translateY(30px);transition:all 0.8s ease;}
+.section.show{opacity:1;transform:translateY(0);}
+.section h2{margin-bottom:40px;font-size:36px;color:#222;}
+.villa-container{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;}
+.villa-card{background-color:#fff;width:320px;border-radius:15px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,0.15);transition:transform 0.4s,box-shadow 0.4s;cursor:pointer;color:#333;}
+.villa-card img{width:100%;height:220px;object-fit:cover;transition:transform 0.4s;}
+.villa-card h3{padding:15px;font-size:22px;color:#ff416c;}
+.villa-card p{padding:0 15px 15px;color:#555;}
+.villa-card button{margin:0 15px 15px;padding:10px 20px;border:none;border-radius:25px;background:linear-gradient(90deg,#8e2de2,#4a00e0);color:white;font-weight:bold;cursor:pointer;transition:0.3s;}
+.villa-card button:hover{opacity:0.85;}
+.villa-card:hover{transform:translateY(-10px);box-shadow:0 12px 25px rgba(0,0,0,0.25);}
+.villa-card:hover img{transform:scale(1.05);}
+
+/* Follow Us */
+.follow-us{background-color:#000;color:#ffd700;padding:40px 20px;text-align:center;}
+.follow-us a{color:#ffd700;font-size:28px;margin:0 15px;transition:0.3s;}
+.follow-us a:hover{color:#ff416c;}
+
+/* Contact */
+.contact{padding:40px 20px;text-align:center;background-color:#fff;color:#333;}
+.contact a{color:#ff416c;font-weight:bold;text-decoration:none;font-size:18px;}
+
+/* Auth Buttons */
+.auth{display:flex;justify-content:center;gap:25px;padding:25px;background:linear-gradient(90deg,#000,#222);}
+.auth button{padding:12px 25px;border:none;border-radius:25px;background:linear-gradient(90deg,#ffd700,#b8860b);color:#000;font-weight:bold;cursor:pointer;font-size:16px;transition:0.3s;}
+.auth button:hover{opacity:0.85;}
+
+/* Popup Form */
+.popup{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);display:none;justify-content:center;align-items:center;z-index:2000;}
+.popup-content{background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);padding:30px;border-radius:20px;width:90%;max-width:400px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.3);}
+.popup-content h3{margin-bottom:20px;color:#ff416c;}
+.popup-content .input-icon{margin:10px 0;}
+.popup-content input{width:100%;padding:12px 12px 12px 35px;border-radius:25px;border:1px solid #ccc;outline:none;font-size:14px;background:rgba(255,255,255,0.85);}
+.popup-content i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#ff416c;}
+.popup-content button{padding:12px 25px;margin-top:10px;border:none;border-radius:25px;background:linear-gradient(90deg,#8e2de2,#4a00e0);color:white;font-weight:bold;cursor:pointer;font-size:16px;}
+.popup-content button:hover{opacity:0.85;}
+
+@media(max-width:768px){
+  .villa-container{flex-direction:column;align-items:center;}
+  .navbar .search-bar{flex-direction:column;align-items:flex-start;}
+  .navbar ul{flex-direction:column;gap:10px;margin-top:10px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+  <div class="logo">Luxury Villas</div>
+  <ul>
+    <li><a href="mahableshwar.html">Mahableshwar Villas</a></li>
+    <li><a href="lonavla.html">Lonavla Villas</a></li>
+    <li><a href="#followus">Follow Us</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="registration.html">Register</a></li>
+  </ul>
+  <div class="search-bar">
+    <div class="input-icon">
+      <i class="fa fa-calendar"></i>
+      <input type="date" placeholder="Select Date">
+    </div>
+    <!-- Guest Selector -->
+    <div class="input-icon guest-dropdown">
+      <i class="fa fa-user"></i>
+      <input type="text" id="guest-input" placeholder="Guests" readonly>
+      <div class="guest-dropdown-content" id="guest-dropdown">
+        <div class="guest-row">
+          <span>Adults</span>
+          <div class="guest-controls">
+            <button onclick="updateGuest('adults',-1)">-</button>
+            <input type="text" id="adults-count" value="1" readonly>
+            <button onclick="updateGuest('adults',1)">+</button>
+          </div>
+        </div>
+        <div class="guest-row">
+          <span>Children</span>
+          <div class="guest-controls">
+            <button onclick="updateGuest('children',-1)">-</button>
+            <input type="text" id="children-count" value="0" readonly>
+            <button onclick="updateGuest('children',1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button>Search</button>
+  </div>
+</div>
+
+<!-- Hero Image -->
+<div class="hero">
+  <button onclick="window.location.href='book.html'">Book Now</button>
+
+</div>
+
+<!-- Mahableshwar Villas Section -->
+<div class="section" id="mahableshwar">
+  <h2>Mahableshwar Villas</h2>
+  <div class="villa-container">
+    <div class="villa-card">
+      <img src="img1.jpg" alt="Mahableshwar Villa 1">
+      <h3>Mahableshwar Villa 1</h3>
+      <p>Luxury villa with stunning view of the hills.</p>
+      <button onclick="openPopup('Mahableshwar Villa 1')">Book Now</button>
+    </div
